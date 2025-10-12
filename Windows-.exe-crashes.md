@@ -26,5 +26,5 @@ https://github.com/openzfsonwindows/openzfs/issues
 
 
 You can run `DisableOpenZFSLocalCrashDumps.reg` to undo the changes above
-but there is no real urgency to do so. The Enable script explicitly only
-enabled dumps for `zpool.exe` and `zfs.exe`. Nothing else.
+but there is no real urgency to do so. The EnableOpenZFSLocalCrashDumps.reg 
+script explicitly only enables dumps for `zpool.exe` and `zfs.exe`. Nothing else.

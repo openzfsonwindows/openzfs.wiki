@@ -37,7 +37,7 @@ Currently we are doing releases on github.com, so use:
 
 ## Porting notes
 
-- Read the notes on porting to [[Windows_port|Windows]]
+- Read the notes on porting to [[Windows-Port|Windows]]
 
 ## Code-signing
 

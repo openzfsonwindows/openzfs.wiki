@@ -14,8 +14,8 @@ Sources: https://github.com/openzfsonwindows/openzfs.git
 ## Documentation
 
 - Creating a [[windows_pool|Windows pool]]
-- Handling [[windows_driveletter|Driveletters]]
-- [[Windows_Registry|Registry]]
+- Handling [[Driveletters]]
+- [[Registry]]
 - Using [[windows_kstat|kstat]]
 - Automatic pool [[windows_import|import]]
 - Running zfs-tests [[windows_zfstest|zfstest]]

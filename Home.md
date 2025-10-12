@@ -16,12 +16,12 @@ Sources: https://github.com/openzfsonwindows/openzfs.git
 - Creating a [[windows_pool|Windows pool]]
 - Handling [[Driveletters]]
 - [[Registry]]
-- Using [[windows_kstat|kstat]]
-- Automatic pool [[windows_import|import]]
-- Running zfs-tests [[windows_zfstest|zfstest]]
-- Saving cbuf (debug print buffer) [[windows_cbuf|cbuf]]
-- Disks and Partitions [[windows_partitions|Partitions]]
-- Details about [[windows_zed|zed]]
+- Using [[kstat]]
+- Automatic pool [[import]]
+- Running zfs-tests [[zfstest]]
+- Saving cbuf (debug print buffer) [[cbuf]]
+- Disks and Partitions [[Partitions]]
+- Details about [[zed]]
 
 ## Downloads
 

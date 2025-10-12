@@ -56,22 +56,22 @@ Should at least show the stack.
 
 ### Minidump walkthrough
 
-- ![Set symbol path](images/minidump1.png)  
+- ![Set symbol path](images/Minidump1.png)  
   *Set symbol path*
 
-- ![Add path](images/minidump2.png)  
+- ![Add path](images/Minidump2.png)  
   *Add path*
 
-- ![Load crash dump](images/minidump3.png)  
+- ![Load crash dump](images/Minidump3.png)  
   *Load crash dump*
 
-- ![Locate minidump](images/minidump4.png)  
+- ![Locate minidump](images/Minidump4.png)  
   *Locate minidump*
 
-- ![Minidump loading](images/minidump5.png)  
+- ![Minidump loading](images/Minidump5.png)  
   *Minidump loading*
 
-- ![Analyze with stack](images/minidump6.png)  
+- ![Analyze with stack](images/Minidump6.png)  
   *Analyze with stack*
 
 ## Example Crash report

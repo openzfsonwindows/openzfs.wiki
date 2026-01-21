@@ -34,6 +34,7 @@ Currently we are doing releases on github.com, so use:
 - [[Windows_BSOD|Windows minidumps]]
 - [[Windows_bootloop|Windows boot-loop]]
 - [[Windows_crash|Windows .exe crashes]]
+- [[Windows_memleak|Running memleak versions]]
 
 ## Porting notes
 

@@ -81,15 +81,16 @@
   ---
   Listing and deleting shadow copies
 
-  vssadmin list shadows /for=E:
+  DISKSHADOW> list shadows all
 
   To delete a specific shadow copy:
 
-  vssadmin delete shadows /shadow={shadow-id-here}
+  DISKSHADOW> delete shadows ID {Shadow-ID}
+  for example "delete shadows ID {3e690e9a-08d4-4b67-ae60-d0519e5ceff4}"
 
   Or to delete all shadow copies for the volume:
 
-  vssadmin delete shadows /for=E: /all
+  DISKSHADOW> DELETE SHADOWS VOLUME E:
 
   Shadow copies created via zfs snapshot can also be deleted the normal ZFS way:
 

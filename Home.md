@@ -22,6 +22,7 @@ Sources: https://github.com/openzfsonwindows/openzfs.git
 - Saving cbuf (debug print buffer) [[cbuf]]
 - Disks and Partitions [[Partitions]]
 - Details about [[zed]]
+- Details about [[vss]]
 
 ## Downloads
 

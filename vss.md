@@ -11,6 +11,7 @@
 
   - OpenZFS installed (the VSS provider is registered automatically by the installer)
   - A ZFS pool imported and mounted on a drive letter (e.g. E:)
+  - Windows Server. The ShadowCopies support was removed from Windows 11 by Microsoft.
 
   ---
   Verify the provider is registered

@@ -23,6 +23,7 @@ Sources: https://github.com/openzfsonwindows/openzfs.git
 - Disks and Partitions [[Partitions]]
 - Details about [[zed]]
 - Details about [[vss]]
+- Unattended/mass deployment: [[Silent-install]]
 
 ## Downloads
 

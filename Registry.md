@@ -90,3 +90,71 @@ given on the command line:
 ```
 zdb -e -p C:\pools -o vdev_file_win32_flags=writethrough,nobuffering -d tank
 ```
+
+### windows_trim_enabled
+
+`REG_QWORD`, default `0`. Allows OpenZFS to ask the disks it uses to TRIM
+(discard) freed space. It is off by default. An older bug in the TRIM code
+has been fixed, so turning it on is reasonable on SSDs that support TRIM.
+
+### zfs_boot_import
+
+`REG_QWORD`, default `0`. Root-on-ZFS: when Windows asks a driver to mount a
+partition that OpenZFS does not already know, probe it for a ZFS root pool
+and import it. `0` is off, `1` imports any volume holding a ZFS root pool
+(for testing on a system that does not boot from ZFS), and `2` only the
+partition the loader booted from.
+
+### zfs_disable_removablemedia
+
+`REG_QWORD`, default `1`. With `1`, mounted datasets are not marked as
+removable media, which is what lets the Recycle Bin work. Set to `0` to
+mark them removable.
+
+### zfs_cbuf_save
+
+`REG_SZ`. Not a setting but a switch. The driver keeps a circular buffer of
+its debug messages in memory. Write `1` to this value and the buffer is
+saved to
+
+```
+C:\Program Files\OpenZFS On Windows\cbuf.txt
+```
+
+after which the value changes to `* Saved ...` (or `* Unable to open ...`).
+Write `1` again to save it again.
+
+### zfs_vnop_skip_unlinked_drain
+
+`REG_DWORD`, default `0`. When a dataset is mounted read-write OpenZFS
+processes the files that were deleted but still open when it was last
+unmounted (or when the system crashed), the "unlinked drain". If one of
+those entries is corrupt, that can panic on every mount. Set to `1` to skip
+the drain so the dataset mounts and the data can be copied off. Files that
+were waiting to be deleted stay allocated until the dataset is mounted
+again with this set back to `0`.
+
+### zfs_disable_wincache
+
+`REG_QWORD`, default `0`. Forces all reads and writes to bypass the
+Windows file cache. This was a debugging aid from when the cache code was
+incorrect. The cache code is now right, and turning this on only makes
+things slower, so it should not be used. It will likely be removed.
+
+### zfs_auto_snapshot
+
+`REG_DWORD`, default `1`. Snapshots in the `.zfs\snapshot` directory are
+mounted when they are first accessed. Set to `0` to turn that off, and a
+snapshot then has to be mounted some other way.
+
+### zfs_expire_snapshot
+
+`REG_DWORD`, default `300`. A snapshot that was mounted automatically is
+unmounted again when it has not been accessed for this many seconds. The
+check runs about once a minute, so the real time can be a little longer.
+
+### zfs_admin_snapshot
+
+`REG_DWORD`, default `1`. Allows `mkdir` and `rmdir` in the `.zfs\snapshot`
+directory to create and destroy snapshots. Set to `0` to refuse them. (On
+Linux this is off by default.)

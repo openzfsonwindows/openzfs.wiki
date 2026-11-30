@@ -21,29 +21,78 @@ To set the ARC maximum memory usage to 2GB, create an entry;
 "zfs_arc_max" REG_QWORD "0x80000000"
 ```
 
-## Vectorized Raidz
+## Vectorized implementations
 
-There are a few vectorized implementations to chose from.
+The checksums, encryption and RAIDZ parity each have several implementations
+to choose from: plain C, and versions that use the CPU's vector or crypto
+instructions. The default value is `fastest`, which picks the quickest one
+the CPU can run.
 
-To disable all assembler implementations, create a registry setting:
+The values live in two subkeys of the `OpenZFS` key:
+
+| Subkey     | Values |
+|------------|--------|
+| `zfs`      | `zfs_sha256_impl`, `zfs_sha512_impl`, `zfs_blake3_impl`, `zfs_fletcher_4_impl`, `icp_aes_impl`, `icp_gcm_impl` |
+| `zfs_vdev` | `zfs_vdev_raidz_impl` |
+
+To disable all assembler implementations, set (all `REG_SZ`):
 ```
- "zfs_sha256_impl" REG_SZ "generic"
- "zfs_sha512_impl" REG_SZ "generic"
- "icp_aes_impl" REG_SZ "generic"
- "icp_gcm_impl" REG_SZ "generic"
- "zfs_blake3_impl" REG_SZ "generic"
- "zfs_vdev_raidz_impl" REG_SZ "original"
- "zfs_fletcher_4_impl" REG_SZ "scalar"
+ "zfs_sha256_impl" "generic"
+ "zfs_sha512_impl" "generic"
+ "icp_aes_impl" "generic"
+ "icp_gcm_impl" "generic"
+ "zfs_blake3_impl" "generic"
+ "zfs_vdev_raidz_impl" "original"
+ "zfs_fletcher_4_impl" "scalar"
 ```
 
-Which would set the implementations to use the standard C versions. The
-default value is `fastest` which picks the highest available. Examples are
+Which would set the implementations to use the standard C versions. Apart
+from a name, a value can be `fastest`, or `cycle`, which uses a different
+implementation on every call (a test aid; `zfs_fletcher_4_impl` has no
+`cycle`).
+
+### Changing it, and reading it back
+
+The driver watches its Registry key, so a change is applied right away. No
+restart is needed. It then writes the list of what the CPU supports back
+into the value, with the one in use in brackets. Refresh regedit, or use
+`reg query`, to see that the change was accepted. On Windows ARM64 the
+values read back like this:
 ```
- zfs_vdev_raidz_impl: [original] scalar sse2 ssse3 
- icp_gcm_impl_get: cycle fastest [generic] 
- icp_aes_impl_get: cycle fastest [generic] x86_64 aesni 
- zfs_fletcher_4_impl_get: fastest [scalar] superscalar superscalar4 sse2 ssse3
+ zfs_sha256_impl:     cycle [fastest] generic armv7 neon armv8-ce
+ zfs_sha512_impl:     cycle [fastest] generic armv7 armv8-ce
+ zfs_blake3_impl:     cycle [fastest] generic sse2 sse41
+ zfs_fletcher_4_impl: [fastest] scalar superscalar superscalar4 aarch64_neon
+ zfs_vdev_raidz_impl: cycle [fastest] original scalar aarch64_neon aarch64_neonx2
+ icp_aes_impl:        cycle [fastest] generic
+ icp_gcm_impl:        cycle [fastest] generic
 ```
+
+Only the implementations the CPU can run are listed, so `armv8-ce` is
+missing on a CPU without the SHA2 (or SHA512) instructions. On ARM the
+BLAKE3 names `sse2` and `sse41` are the vector (NEON) versions. On x64 the
+names are the instruction sets instead, such as `sse2`, `ssse3`, `avx2` for
+RAIDZ and Fletcher, and `aesni` for AES.
+
+The ARM64 vector implementations were added after 2.4.4. Before that the
+ARM64 driver ran the plain C code only.
+
+The value can be set to a name, or to the whole text that was read back;
+the name in brackets is the one that is used.
+
+In 2.4.4 and earlier the value was overwritten with that list in a form
+that was not understood at the next start, so a choice lasted only until
+the system was restarted, and `zfs_vdev_raidz_impl` was never applied at
+all. Both are fixed in the builds after 2.4.4.
+
+### Checking that implementations agree
+
+Everything in the pool is verified with the checksum that was used to write
+it, so the implementations can be checked against each other: write some
+data with one, switch, and scrub. The ARC would answer the reads from
+memory, so export and import the pool after switching, before the scrub or
+the read, to make sure the data is read from disk and verified. A scrub with
+`0` errors means that both implementations calculate the same checksum.
 
 ## Available tunables
 

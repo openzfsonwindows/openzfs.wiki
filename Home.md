@@ -23,6 +23,7 @@ Sources: https://github.com/openzfsonwindows/openzfs.git
 - Disks and Partitions [[Partitions]]
 - Details about [[zed]]
 - Details about [[vss]]
+- Running on Windows 7: [[Windows-7]]
 - Unattended/mass deployment: [[Silent-install]]
 
 ## Downloads
